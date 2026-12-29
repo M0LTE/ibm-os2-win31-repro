@@ -119,6 +119,13 @@ def main():
         b"[nmake]\r\nTHCTOOLS=d:\\winhelp\\thctools\r\nBROWSE=0\r\n"
     )
 
+    # DOSBox-X memory workaround: use the older NMAKE under XMSMAKE for the
+    # WinHelp build so the Microsoft C 6 compiler has enough free memory.
+    oldnm = help3_dir / "oldnm"
+    oldnm.mkdir(parents=True, exist_ok=True)
+    for f in ("NMAKE.EXE", "XMSMAKE.EXE"):
+        shutil.copy2(find_ci(main_tree / "dev" / "tools", f), oldnm / f)
+
     print("copying RC preprocessor files for Win386 sub-projects ...")
     w386 = main_tree / "win386r"
     for proj in ("pifedit", "w386cpl", "winmem32", "vmdosapp",

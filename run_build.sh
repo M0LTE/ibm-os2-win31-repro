@@ -11,7 +11,7 @@ set -u
 
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 SRC="${1:-}"
-WORK="${2:-/tmp/opencode/repro-work}"
+WORK="${2:-${TMPDIR:-/tmp}/win31-repro-work}"
 if [ -z "$SRC" ]; then
   echo "usage: $0 <extracted-CD-root> [workdir]" >&2
   exit 2
@@ -20,9 +20,9 @@ fi
 if [ -z "${DOSBOX_X:-}" ]; then
   if command -v dosbox-x >/dev/null 2>&1; then
     DOSBOX_X="$(command -v dosbox-x)"
-  elif [ -x /tmp/opencode/deb/root/usr/bin/dosbox-x ]; then
-    DOSBOX_X=/tmp/opencode/deb/root/usr/bin/dosbox-x
-    DOSBOX_LIBDIR="${DOSBOX_LIBDIR:-/tmp/opencode/deb/root/usr/lib/x86_64-linux-gnu:/tmp/opencode/deb/root/usr/lib}"
+  elif [ -x "$HOME/.local/dosbox-x/root/usr/bin/dosbox-x" ]; then
+    DOSBOX_X="$HOME/.local/dosbox-x/root/usr/bin/dosbox-x"
+    DOSBOX_LIBDIR="${DOSBOX_LIBDIR:-$HOME/.local/dosbox-x/root/usr/lib/x86_64-linux-gnu:$HOME/.local/dosbox-x/root/usr/lib}"
   else
     echo "dosbox-x not found; set DOSBOX_X=/path/to/dosbox-x" >&2
     exit 2
@@ -33,7 +33,7 @@ if [ -n "${DOSBOX_LIBDIR:-}" ]; then
 fi
 export SDL_VIDEODRIVER=dummy
 export SDL_AUDIODRIVER=dummy
-export HOME="${HOME:-/tmp/opencode/dosbox/home}"
+export HOME="${HOME:-${TMPDIR:-/tmp}}"
 
 mkdir -p "$HOME"
 LOGDIR="$WORK/logs"
@@ -128,9 +128,9 @@ for t in baninst decnb decnet hpebios lanman10 mscvmd v7vdd vdd8514 vddcga vddct
 done
 run_dos bvmm2.bat      vmm_retail  ""
 run_dos bw386extra.bat win386_extra ""
+run_dos bgrab3.bat     grb3        ""
 run_dos bvmd.bat       winoa386    ""
 run_dos bvfonts.bat    woa_fonts   ""
-run_dos bgrab3.bat     grb3        ""
 run_dos bregstub.bat   regedit_stub ""
 
 echo "== stage 9: Win386 debug =="
@@ -140,13 +140,9 @@ done
 run_dos bvmmd.bat      vmm_debug   ""
 
 echo "== stage 10: WinHelp runtime =="
-run_dos bhelp.bat      help_first  ""
-run_dos prep_winhelp_objs.bat help_objs ""
-run_dos bhelp.bat      help_second ""
-run_dos prep_winhelp_res.bat help_res ""
-run_dos bhelp.bat      help_final  ""
-run_dos bhelpall.bat   helpall     ""
-run_dos bmkinf.bat     mkinf       ""
+run_dos bhelp.bat      help_runtime ""
+run_dos bhelpall.bat   helpall      ""
+run_dos bmkinf.bat     mkinf        ""
 
 echo "== key output check =="
 D="$WORK/d"

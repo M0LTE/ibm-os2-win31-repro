@@ -14,7 +14,7 @@ set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 ARCHIVE="${1:-}"
-WORK="${2:-/tmp/opencode/win31-reproduce}"
+WORK="${2:-${TMPDIR:-/tmp}/win31-reproduce}"
 if [ -z "$ARCHIVE" ]; then
   echo "usage: $0 <archive.org-download-folder> [workdir]" >&2
   exit 2

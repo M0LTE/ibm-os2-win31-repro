@@ -22,16 +22,18 @@ can be mounted in DOSBox-X and installed/booted.
 
 - Linux host with `python3`, `7z`/`7za`/`7zz` (p7zip-full/7zip), GNU `timeout`
 - DOSBox-X 2025.02.01 (other recent versions likely work). On Debian/Ubuntu:
-  `./install_dosbox_x.sh /tmp/opencode/deb` extracts a user-local install
-  without root; or set `DOSBOX_X=/path/to/dosbox-x` (and `DOSBOX_LIBDIR` if
-  needed).
+  `./install_dosbox_x.sh` extracts a user-local install to
+  `~/.local/dosbox-x` without root; or set `DOSBOX_X=/path/to/dosbox-x` (and
+  `DOSBOX_LIBDIR` if needed).
 
 ## Run
 
 ```sh
 # Get the archive.org item (the folder containing Win31.bin, Win31.cue, ...)
-export DOSBOX_X=/path/to/dosbox-x
-./reproduce.sh /path/to/ibm-os2-v2.x-windows-3.1-source-code /tmp/opencode/win31-reproduce
+# (if using install_dosbox_x.sh:)
+# export DOSBOX_X=$HOME/.local/dosbox-x/root/usr/bin/dosbox-x
+# export DOSBOX_LIBDIR=$HOME/.local/dosbox-x/root/usr/lib/x86_64-linux-gnu:$HOME/.local/dosbox-x/root/usr/lib
+./reproduce.sh /path/to/ibm-os2-v2.x-windows-3.1-source-code /tmp/win31-reproduce
 ```
 
 `reproduce.sh` ends with:

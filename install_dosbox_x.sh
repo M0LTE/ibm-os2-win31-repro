@@ -4,7 +4,7 @@
 #   dosbox-x 2025.02.01+dfsg-3, dosbox-x-data, libsdl2-net-2.0-0,
 #   libopusfile0, libphysfs1
 set -euo pipefail
-DEST="${1:-/tmp/opencode/deb}"
+DEST="${1:-$HOME/.local/dosbox-x}"
 mkdir -p "$DEST/root" "$DEST/deb"
 cd "$DEST/deb"
 apt-get download dosbox-x dosbox-x-data libsdl2-net-2.0-0 libopusfile0 libphysfs1
