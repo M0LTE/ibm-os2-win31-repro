@@ -1,0 +1,8 @@
+NAME            REGEDIT WINDOWAPI
+DESCRIPTION     'Windows Registration Editor (minimal build stub)'
+EXETYPE         WINDOWS
+STUB            'WINSTUB.EXE'
+CODE            MOVEABLE DISCARDABLE PRELOAD
+DATA            MOVEABLE MULTIPLE PRELOAD
+HEAPSIZE        1024
+STACKSIZE       4096
